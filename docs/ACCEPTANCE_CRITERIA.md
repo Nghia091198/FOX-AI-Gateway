@@ -1,0 +1,9 @@
+# Acceptance
+Phase 1 mandatory automated tests (mock/fixture):
+- register valid canonical workspace; reject outside root, symlink escape, disabled project; session mismatch rejected; no latest fallback; prompt injection string remains argv data, not shell.
+- enqueue two tasks simultaneously, exactly one runs; duplicate idempotency returns same task, DB restart preserves queued tasks; concurrent scheduler claim safe. Running task on restart interrupted, no auto replay, no new task until prior worker verified gone.
+- cancel queued and running tasks; TERM/KILL escalation kills child and grandchild fixture; race completion/cancel deterministic; timeout distinct from cancel; partial output retained; no rollback. Handle missing terminal event, malformed/oversized JSON, stderr, nonzero exit, tool failure then success.
+- observed Kiro ACP and Codex JSONL fixture mappings correct; stream chunks not duplicated; usage snapshots not double counted; SSE replay no duplicates/gaps. Unknown usage stays null.
+- no key/wrong key denied; no secrets in logs/events; no public listener. Write denied unless isolation gate enabled after real tests. No filesystem traversal via project paths or session mismatches.
+- opt-in live smoke in disposable workspace: new/resume both engines with exact ID, correct reference, JSON parsing and exit; model listing; no production write. Codex cross-project session mapping tested by Gateway; actual CLI cross-workspace behavior remains separate evidence. Live tests not required for default offline CI but report not run.
+Phase 2: unauthorized Telegram users rejected, callback binding, idempotency, progress/cancel, rate limit recovery. Phase 3: auth, reconnect, responsive UI. Phase 4: sequential handoffs, approval, cancel cascade, bounded repairs. Production gate: both engines cannot access sibling projects/host secrets under actual isolation, child cleanup proven, backup restore and reboot confirmed; no automatic push/deploy.
