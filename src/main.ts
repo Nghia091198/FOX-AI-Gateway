@@ -1,0 +1,20 @@
+import { mkdirSync, chmodSync,statSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { loadConfig } from './config.js';
+import { openStore } from './db/index.js';
+import { Core } from './core.js';
+import { createApi } from './api.js';
+
+const config=loadConfig();
+process.umask(0o077);
+mkdirSync(dirname(config.dbPath),{recursive:true,mode:0o700});
+if((statSync(dirname(config.dbPath)).mode&0o077)!==0)throw new Error('database directory must be private (0700)');
+const store=openStore(config.dbPath);
+chmodSync(config.dbPath,0o600);
+const core=new Core(store,config);
+const app=createApi(core);
+await core.terminals.reconcileAll();
+core.start();
+await app.listen({host:'127.0.0.1',port:config.port});
+const shutdown=async()=>{await core.stop();await app.close();store.sqlite.close();};
+process.once('SIGINT',()=>void shutdown());process.once('SIGTERM',()=>void shutdown());

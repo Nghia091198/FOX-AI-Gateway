@@ -1,0 +1,45 @@
+{
+  "name": "fox-ai-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "tsx tests/live-smoke.ts",
+    "backup": "node dist/ops/backup.js",
+    "recover": "node dist/ops/recover-cli.js",
+    "test:runtime": "tsx tests/runtime-drill.ts",
+    "test:live-cancel": "tsx tests/live-cancel.ts",
+    "verify:codex-model": "node dist/ops/verify-codex-model.js",
+    "test:live-isolation": "tsx tests/live-isolation-auth.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nghia091198/FOX-AI-Gateway.git"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.6.2",
+    "pino": "^10.1.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Nghia091198/FOX-AI-Gateway/issues"
+  },
+  "homepage": "https://github.com/Nghia091198/FOX-AI-Gateway#readme"
+}
